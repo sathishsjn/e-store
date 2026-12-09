@@ -31,16 +31,33 @@ exports.addFruit = async (req, res) => {
     try {
         const { name, price } = req.body;
 
-        if (!name || price === undefined || !Number.isFinite(Number(price)) || Number(price) < 0) {
-            return res.status(400).json({ message: "Valid name and price are required" });
+        if (!name || !name.trim() || price === undefined ||
+            !Number.isFinite(Number(price)) || Number(price) <= 0) {
+            return res.status(400).json({
+                message: "Valid name and positive price are required"
+            });
         }
 
-        const id = await Fruit.addFruit(name, price);
+        const trimmedName = name.trim();
+
+        // Check duplicate fruit
+        const existingFruit = await Fruit.getFruitByName(trimmedName);
+
+        if (existingFruit.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: `${trimmedName} already exists in your store`
+            });
+        }
+
+        const id = await Fruit.addFruit(trimmedName, price);
 
         res.status(201).json({
+            success: true,
             message: "Fruit added successfully",
             id
         });
+
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -50,24 +67,46 @@ exports.addFruit = async (req, res) => {
 exports.updateFruit = async (req, res) => {
     try {
         const { name, price } = req.body;
+        const id = req.params.id;
 
-        if (!name || price === undefined || !Number.isFinite(Number(price)) || Number(price) < 0) {
-            return res.status(400).json({ message: "Valid name and price are required" });
+        if (!name || !name.trim() || price === undefined ||
+            !Number.isFinite(Number(price)) || Number(price) <= 0) {
+            return res.status(400).json({
+                message: "Valid name and positive price are required"
+            });
+        }
+
+        const trimmedName = name.trim();
+
+        // Check duplicate excluding current fruit
+        const existingFruit = await Fruit.getFruitByName(trimmedName, id);
+
+        if (existingFruit.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: `${trimmedName} already exists in your store`
+            });
         }
 
         const result = await Fruit.updateFruit(
-            req.params.id, name, price
+            id, trimmedName, price
         );
 
         if (result.affectedRows === 0) {
-            const existing = await Fruit.getFruitById(req.params.id);
+            const existing = await Fruit.getFruitById(id);
 
             if (existing.length === 0) {
-                return res.status(404).json({ message: "Fruit not found" });
+                return res.status(404).json({
+                    message: "Fruit not found"
+                });
             }
         }
 
-        res.json({ message: "Fruit updated successfully" });
+        res.json({
+            success: true,
+            message: "Fruit updated successfully"
+        });
+
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

@@ -5,6 +5,21 @@ let allFruits = [];
 let fruitChart = null;
 let activityHistory = [];
 
+try {
+    const savedActivities = JSON.parse(
+        localStorage.getItem("fruitStoreActivities") || "[]"
+    );
+
+    if (Array.isArray(savedActivities)) {
+        activityHistory = savedActivities.map(item => ({
+            ...item,
+            time: new Date(item.time)
+        })).filter(item => !Number.isNaN(item.time.getTime()));
+    }
+} catch (error) {
+    activityHistory = [];
+}
+
 const pageDetails = {
     dashboard: {
         title: "Dashboard",
@@ -106,11 +121,18 @@ async function loadAdminFruits() {
         }
 
         updateStatistics();
-        displayFruits(allFruits);
-        updateFruitChart(allFruits);
 
-        document.getElementById("recordCount").textContent =
-            `${allFruits.length} Records`;
+       updateFruitChart(allFruits);
+
+// Preserve active search after refreshing
+if (adminSearch) {
+    filterAdminFruits();
+} else {
+    displayFruits(allFruits);
+
+    document.getElementById("recordCount").textContent =
+        `${allFruits.length} Records`;
+}
 
     } catch (error) {
         console.error("Dashboard error:", error);
@@ -304,7 +326,8 @@ function displayFruits(fruits) {
     });
 }
 
-// ADD FRUIT
+
+ // ADD FRUIT
 document.getElementById("adminAddForm").addEventListener(
     "submit",
     async function(event) {
@@ -321,16 +344,22 @@ document.getElementById("adminAddForm").addEventListener(
         const button = document.getElementById("addFruitButton");
 
         message.textContent = "";
+        message.className = "message";
 
-        if (
-            !name ||
-            !priceText ||
-            !Number.isFinite(price) ||
-            price <= 0
-        ) {
-            message.textContent =
-                "Enter a valid fruit name and price.";
+        // Basic validation
+        if (!name || !priceText || !Number.isFinite(price) || price <= 0) {
+            message.textContent = "Enter a valid fruit name and price.";
+            message.className = "message error";
+            return;
+        }
 
+        // Duplicate fruit validation
+        const duplicateFruit = allFruits.find(
+            fruit => fruit.name.trim().toLowerCase() === name.toLowerCase()
+        );
+
+        if (duplicateFruit) {
+            message.textContent = `${name} already exists in your store.`;
             message.className = "message error";
             return;
         }
@@ -341,11 +370,9 @@ document.getElementById("adminAddForm").addEventListener(
         try {
             const response = await fetch(API_URL, {
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     name: name,
                     price: price
@@ -374,31 +401,81 @@ document.getElementById("adminAddForm").addEventListener(
     }
 );
 
-// EDIT FRUIT
-async function editFruit(fruit) {
-    const name = prompt("Enter fruit name:", fruit.name);
 
-    if (name === null) return;
 
-    const priceInput = prompt("Enter fruit price:", fruit.price);
+// EDIT FRUIT MODAL
 
-    if (priceInput === null) return;
+const editModal = document.getElementById("editFruitModal");
+const editForm = document.getElementById("editFruitForm");
 
-    const updatedName = name.trim();
-    const updatedPrice = Number(priceInput);
+const editIdInput = document.getElementById("editFruitId");
+const editNameInput = document.getElementById("editFruitName");
+const editPriceInput = document.getElementById("editFruitPrice");
 
-    if (
-        !updatedName ||
-        !priceInput.trim() ||
-        !Number.isFinite(updatedPrice) ||
-        updatedPrice <= 0
-    ) {
-        alert("Please enter a valid fruit name and price.");
+const editMessage = document.getElementById("editFruitMessage");
+const editSaveButton = document.getElementById("editFruitSave");
+
+// OPEN EDIT MODAL
+function editFruit(fruit) {
+    editIdInput.value = fruit.id;
+    editNameInput.value = fruit.name;
+    editPriceInput.value = fruit.price;
+
+    editMessage.textContent = "";
+    editMessage.className = "message";
+
+    editModal.classList.add("active");
+}
+
+// CLOSE EDIT MODAL
+function closeEditModal() {
+    editModal.classList.remove("active");
+    editForm.reset();
+
+    editMessage.textContent = "";
+    editMessage.className = "message";
+}
+
+document.getElementById("editFruitClose").addEventListener(
+    "click",
+    closeEditModal
+);
+
+document.getElementById("editFruitCancel").addEventListener(
+    "click",
+    closeEditModal
+);
+
+// CLOSE WHEN CLICKING OUTSIDE MODAL
+editModal.addEventListener("click", function(event) {
+    if (event.target === editModal) {
+        closeEditModal();
+    }
+});
+
+// UPDATE FRUIT
+editForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const id = editIdInput.value;
+    const name = editNameInput.value.trim();
+    const price = Number(editPriceInput.value);
+
+    if (!name || !Number.isFinite(price) || price <= 0) {
+        editMessage.textContent =
+            "Please enter a valid fruit name and price.";
+
+        editMessage.className = "message error";
         return;
     }
 
+    editSaveButton.disabled = true;
+    editSaveButton.textContent = "Updating...";
+
+    editMessage.textContent = "";
+
     try {
-        const response = await fetch(`${API_URL}/${fruit.id}`, {
+        const response = await fetch(`${API_URL}/${id}`, {
             method: "PUT",
 
             headers: {
@@ -406,33 +483,98 @@ async function editFruit(fruit) {
             },
 
             body: JSON.stringify({
-                name: updatedName,
-                price: updatedPrice
+                name: name,
+                price: price
             })
         });
 
         await getResponse(response);
 
-        addActivity("Fruit Updated", updatedName);
+        addActivity("Fruit Updated", name);
+
+        closeEditModal();
 
         await loadAdminFruits();
 
-        alert("Fruit updated successfully!");
-
     } catch (error) {
-        alert(error.message);
-    }
-}
+        editMessage.textContent = error.message;
+        editMessage.className = "message error";
 
-// DELETE FRUIT
-async function deleteFruit(id) {
+    } finally {
+        editSaveButton.disabled = false;
+        editSaveButton.textContent = "Update Fruit";
+    }
+});
+
+
+
+// DELETE CONFIRMATION MODAL
+
+const deleteModal = document.getElementById("deleteFruitModal");
+const deleteText = document.getElementById("deleteFruitText");
+const deleteMessage = document.getElementById("deleteFruitMessage");
+const confirmDeleteButton = document.getElementById("confirmDeleteButton");
+
+let selectedDeleteId = null;
+
+// OPEN DELETE MODAL
+function deleteFruit(id) {
     const fruit = allFruits.find(
         item => Number(item.id) === Number(id)
     );
 
-    if (!confirm("Are you sure you want to delete this fruit?")) {
-        return;
+    if (!fruit) return;
+
+    selectedDeleteId = id;
+
+    deleteText.textContent =
+        `Are you sure you want to delete ${fruit.name}?`;
+
+    deleteMessage.textContent = "";
+    deleteMessage.className = "message";
+
+    deleteModal.classList.add("active");
+}
+
+// CLOSE DELETE MODAL
+function closeDeleteModal() {
+    deleteModal.classList.remove("active");
+    selectedDeleteId = null;
+
+    deleteMessage.textContent = "";
+    deleteMessage.className = "message";
+}
+
+document.getElementById("deleteFruitClose").addEventListener(
+    "click",
+    closeDeleteModal
+);
+
+document.getElementById("deleteFruitCancel").addEventListener(
+    "click",
+    closeDeleteModal
+);
+
+deleteModal.addEventListener("click", function(event) {
+    if (event.target === deleteModal) {
+        closeDeleteModal();
     }
+});
+
+// CONFIRM DELETE
+confirmDeleteButton.addEventListener("click", async function() {
+    if (selectedDeleteId === null) return;
+
+    const id = selectedDeleteId;
+
+    const fruit = allFruits.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    confirmDeleteButton.disabled = true;
+    confirmDeleteButton.textContent = "Deleting...";
+
+    deleteMessage.textContent = "";
 
     try {
         const response = await fetch(`${API_URL}/${id}`, {
@@ -446,33 +588,75 @@ async function deleteFruit(id) {
             fruit ? fruit.name : `ID ${id}`
         );
 
+        closeDeleteModal();
+
         await loadAdminFruits();
 
-        alert("Fruit deleted successfully!");
-
     } catch (error) {
-        alert(error.message);
+        deleteMessage.textContent = error.message;
+        deleteMessage.className = "message error";
+
+    } finally {
+        confirmDeleteButton.disabled = false;
+        confirmDeleteButton.textContent = "Delete Fruit";
+    }
+});
+
+
+
+// SEARCH FRUITS
+const adminSearch = document.getElementById("adminSearch");
+const clearSearchButton = document.getElementById("clearSearchButton");
+
+console.log("Search:", adminSearch);
+console.log("Clear:", clearSearchButton);
+
+function filterAdminFruits() {
+    const searchText = adminSearch.value.toLowerCase().trim();
+
+    const filteredFruits = allFruits.filter(fruit =>
+        String(fruit.name).toLowerCase().includes(searchText)
+    );
+
+    displayFruits(filteredFruits);
+
+    const count = filteredFruits.length;
+
+    document.getElementById("recordCount").textContent =
+        `${count} ${count === 1 ? "Record" : "Records"}`;
+
+    if (searchText && count === 0) {
+        document.getElementById("adminFruitList").innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-message">
+                    No fruits found matching "${searchText}".
+                </td>
+            </tr>
+        `;
     }
 }
 
-// SEARCH FRUITS
-document.getElementById("adminSearch").addEventListener(
-    "input",
-    function() {
-        const searchText = this.value.toLowerCase().trim();
+// Search while typing
+adminSearch.addEventListener("input", filterAdminFruits);
 
-        const filteredFruits = allFruits.filter(fruit =>
-            String(fruit.name).toLowerCase().includes(searchText)
-        );
-
-        displayFruits(filteredFruits);
-
-        document.getElementById("recordCount").textContent =
-            `${filteredFruits.length} Records`;
+// Clear search using Escape key
+adminSearch.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        adminSearch.value = "";
+        filterAdminFruits();
     }
-);
+});
 
-// RECENT ACTIVITY
+// Clear search
+clearSearchButton.addEventListener("click", () => {
+    adminSearch.value = "";
+    filterAdminFruits();
+    adminSearch.focus();
+});
+
+
+
+// ADD AND SAVE RECENT ACTIVITY
 function addActivity(action, fruitName) {
     activityHistory.unshift({
         action,
@@ -481,6 +665,16 @@ function addActivity(action, fruitName) {
     });
 
     activityHistory = activityHistory.slice(0, 10);
+
+    // Save activities in browser storage
+    try {
+        localStorage.setItem(
+            "fruitStoreActivities",
+            JSON.stringify(activityHistory)
+        );
+    } catch (error) {
+        console.error("Unable to save activities:", error);
+    }
 
     renderActivities();
 }
@@ -522,8 +716,22 @@ function renderActivities() {
 }
 
 // REFRESH BUTTON
-document.getElementById("refreshButton").addEventListener("click", () => {
-    loadAdminFruits();
+const refreshButton = document.getElementById("refreshButton");
+
+refreshButton.addEventListener("click", async () => {
+    if (refreshButton.disabled) return;
+
+    const originalText = refreshButton.textContent;
+
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Refreshing...";
+
+    try {
+        await loadAdminFruits();
+    } finally {
+        refreshButton.disabled = false;
+        refreshButton.textContent = originalText;
+    }
 });
 
 // INITIAL LOAD

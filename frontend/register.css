@@ -1,0 +1,266 @@
+
+/* ==============================
+   GLOBAL RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: linear-gradient(135deg, #e8f5e9, #f5fff6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+/* ==============================
+   REGISTER CONTAINER
+============================== */
+
+.register-container {
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 30px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ==============================
+   BACK LOGIN
+============================== */
+
+.back-login {
+    display: inline-block;
+    width: fit-content;
+    margin-bottom: 12px;
+    color: #238b45;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-login:hover {
+    color: #145c2d;
+    transform: translateX(-3px);
+}
+
+/* ==============================
+   REGISTER CARD
+============================== */
+
+.register-card {
+    width: 100%;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+}
+
+/* ==============================
+   REGISTER HEADER
+============================== */
+
+.register-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 10px;
+    background: #218c45;
+    color: white;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.register-header h1 {
+    color: #173b26;
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.register-header p {
+    color: #7b8b80;
+    font-size: 12px;
+}
+
+/* ==============================
+   FORM GROUPS
+============================== */
+
+.form-group {
+    margin-bottom: 13px;
+}
+
+.form-group label {
+    display: block;
+    color: #294334;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    background: #ffffff;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #218c45;
+    box-shadow: 0 0 0 3px rgba(33, 140, 69, 0.1);
+}
+
+/* ==============================
+   REGISTER BUTTON
+============================== */
+
+.register-submit {
+    width: 100%;
+    padding: 13px;
+    background: #218c45;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-submit:hover {
+    background: #176d35;
+    transform: translateY(-1px);
+}
+
+.register-submit:active {
+    transform: scale(0.98);
+}
+
+/* ==============================
+   MESSAGE
+============================== */
+
+#registerMessage {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   REGISTER FOOTER
+============================== */
+
+.register-footer {
+    text-align: center;
+    margin-top: 17px;
+    font-size: 12px;
+    color: #7b8b80;
+}
+
+.register-footer a {
+    color: #218c45;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .register-container {
+        max-width: 100%;
+        max-height: calc(100vh - 24px);
+    }
+
+    .register-card {
+        padding: 22px 18px;
+        border-radius: 15px;
+    }
+
+    .register-header h1 {
+        font-size: 22px;
+    }
+
+    .form-group {
+        margin-bottom: 11px;
+    }
+}
+
+/* ==============================
+   SHORT SCREEN SUPPORT
+============================== */
+
+@media (max-height: 750px) {
+
+    .register-card {
+        padding: 16px 24px;
+    }
+
+    .register-header {
+        margin-bottom: 12px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+        margin-bottom: 7px;
+    }
+
+    .register-header h1 {
+        font-size: 21px;
+    }
+
+    .form-group {
+        margin-bottom: 9px;
+    }
+
+    .form-group input {
+        padding: 9px 12px;
+    }
+
+    .register-submit {
+        padding: 11px;
+    }
+
+    .register-footer {
+        margin-top: 12px;
+    }
+}

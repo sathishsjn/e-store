@@ -18,6 +18,21 @@ exports.getFruitById = async (id) => {
     return rows;
 };
 
+// Check duplicate fruit name
+exports.getFruitByName = async (name, excludeId = null) => {
+    let query = "SELECT * FROM fruits WHERE LOWER(TRIM(name)) = LOWER(TRIM(?))";
+    const params = [name];
+
+    if (excludeId !== null) {
+        query += " AND id != ?";
+        params.push(excludeId);
+    }
+
+    const [rows] = await db.execute(query, params);
+    return rows;
+};
+
+
 // Add fruit
 exports.addFruit = async (name, price) => {
     const [result] = await db.execute(

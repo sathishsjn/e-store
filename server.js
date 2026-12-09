@@ -3,7 +3,9 @@ const express = require("express");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const cors = require("cors");
-
+const session = require("express-session");
+const MySQLStore = require("express-mysql-session")(session);
+require("dotenv").config();
 
 
 const app = express();
@@ -18,7 +20,33 @@ app.use(cors({
         "http://127.0.0.1:5500"
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"]
+    allowedHeaders: ["Content-Type"],
+    credentials: true
+}));
+
+// MYSQL SESSION STORE
+const sessionStore = new MySQLStore({
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    createDatabaseTable: true
+});
+
+// SESSION CONFIGURATION
+app.use(session({
+    name: "fruitstore.sid",
+    secret: process.env.SESSION_SECRET,
+    store: sessionStore,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+        maxAge: 24 * 60 * 60 * 1000
+    }
 }));
 
 // Rate Limiting
@@ -36,9 +64,11 @@ const limiter = rateLimit({
 app.use("/api", limiter);
 
 const fruitRoutes = require("./routes/fruitRoutes");
+const authRoutes = require("./routes/authRoutes");
 const errorHandler = require("./middlewares/errorHandler");
 
 app.use("/api/fruits", fruitRoutes);
+app.use("/api/auth", authRoutes);
 
 // 404 Handler
 app.use((req, res) => {
