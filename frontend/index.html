@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Store</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #15803d;
+            text-align: center;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .fruit {
+            background: #f0fdf4;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🍎 Fruit Store</h1>
+
+    <hr>
+
+<h2>Search Fruits</h2>
+
+<input
+    type="text"
+    id="searchName"
+    placeholder="Enter fruit name"
+>
+
+<button onclick="searchFruit()">Search</button>
+<button onclick="getFruits()">Show All</button>
+
+<div id="searchResult"></div>
+
+    <h2>Add New Fruit</h2>
+
+    <input type="text" id="name" placeholder="Enter fruit name">
+
+    <input type="number" id="price" placeholder="Enter fruit price">
+
+    <button onclick="addFruit()">Add Fruit</button>
+
+    <p id="message"></p>
+
+    <hr>
+
+    <h2>All Fruits</h2>
+
+    <button onclick="getFruits()">Refresh Fruits</button>
+
+    <hr>
+
+<h3>Sort Fruits by Price</h3>
+
+<button onclick="sortFruits('asc')">
+    Low to High
+</button>
+
+<button onclick="sortFruits('desc')">
+    High to Low
+</button>
+
+<hr>
+
+<h3>Pagination</h3>
+
+<button onclick="loadPage(1)">Page 1</button>
+<button onclick="loadPage(2)">Page 2</button>
+<button onclick="loadPage(3)">Page 3</button>
+
+<p id="pageInfo"></p>
+
+
+
+    <div id="fruitList">Loading...</div>
+
+    <h2>Update / Delete Fruit</h2>
+
+<input type="number" id="fruitId" placeholder="Enter Fruit ID">
+<input type="text" id="updateName" placeholder="New Fruit Name">
+<input type="number" id="updatePrice" placeholder="New Price">
+
+<button onclick="updateFruit()">Update Fruit</button>
+<button onclick="deleteFruit()">Delete Fruit</button>
+
+<p id="editMessage"></p>
+
+</div>
+
+<script>
+
+const API_URL = "http://localhost:3000/api/fruits";
+
+async function getFruits() {
+
+    const fruitList = document.getElementById("fruitList");
+
+    try {
+
+        const response = await fetch(API_URL);
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to load fruits");
+        }
+
+        fruitList.innerHTML = "";
+
+        const fruits = Array.isArray(result) ? result : result.data;
+
+        if (!Array.isArray(fruits) || fruits.length === 0) {
+            fruitList.textContent = "No fruits found.";
+            return;
+        }
+
+        fruits.forEach(fruit => {
+
+            const div = document.createElement("div");
+            div.className = "fruit";
+
+            const details = document.createElement("p");
+            details.textContent =
+                `${fruit.id}. ${fruit.name} - ₹${fruit.price}`;
+
+            div.appendChild(details);
+            fruitList.appendChild(div);
+
+        });
+
+    } catch (error) {
+
+        fruitList.textContent = "Error: " + error.message;
+
+    }
+}
+
+// Pagination
+async function loadPage(page) {
+
+    const fruitList = document.getElementById("fruitList");
+    const pageInfo = document.getElementById("pageInfo");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/pagination?page=${page}&limit=2`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Pagination failed");
+        }
+
+        fruitList.innerHTML = "";
+
+        if (result.data.length === 0) {
+            fruitList.textContent = "No fruits found on this page.";
+            pageInfo.textContent = `Page ${page}`;
+            return;
+        }
+
+        result.data.forEach(fruit => {
+
+            const div = document.createElement("div");
+            div.className = "fruit";
+
+            const details = document.createElement("p");
+            details.textContent =
+                `${fruit.id}. ${fruit.name} - ₹${fruit.price}`;
+
+            div.appendChild(details);
+            fruitList.appendChild(div);
+
+        });
+
+        pageInfo.textContent = `Current Page: ${result.page}`;
+
+    } catch (error) {
+
+        fruitList.textContent = "Error: " + error.message;
+
+    }
+}
+
+// Sort fruits by price
+async function sortFruits(order) {
+
+    const fruitList = document.getElementById("fruitList");
+    const pageInfo = document.getElementById("pageInfo");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/sort?order=${order}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Sorting failed");
+        }
+
+        fruitList.innerHTML = "";
+
+        result.data.forEach(fruit => {
+
+            const div = document.createElement("div");
+            div.className = "fruit";
+
+            const details = document.createElement("p");
+
+            details.textContent =
+                `${fruit.id}. ${fruit.name} - ₹${fruit.price}`;
+
+            div.appendChild(details);
+            fruitList.appendChild(div);
+
+        });
+
+        pageInfo.textContent =
+            order === "asc"
+                ? "Sorted: Low to High"
+                : "Sorted: High to Low";
+
+    } catch (error) {
+
+        fruitList.textContent = "Error: " + error.message;
+
+    }
+}
+
+
+async function addFruit() {
+
+    const name = document.getElementById("name").value.trim();
+    const price = document.getElementById("price").value;
+    const message = document.getElementById("message");
+
+    if (!name || price === "" || Number(price) < 0) {
+        message.textContent = "Enter a valid fruit name and price.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                price: Number(price)
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to add fruit");
+        }
+
+        message.textContent = "Fruit added successfully!";
+
+        document.getElementById("name").value = "";
+        document.getElementById("price").value = "";
+
+        getFruits();
+
+    } catch (error) {
+
+        message.textContent = "Error: " + error.message;
+
+    }
+}
+
+async function updateFruit() {
+    const id = document.getElementById("fruitId").value;
+    const name = document.getElementById("updateName").value.trim();
+    const price = document.getElementById("updatePrice").value;
+    const message = document.getElementById("editMessage");
+
+    if (!id || !name || price === "" || Number(price) < 0) {
+        message.textContent = "Enter valid ID, name and price.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: name,
+                price: Number(price)
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Update failed");
+        }
+
+        message.textContent = "Fruit updated successfully!";
+        getFruits();
+
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    }
+}
+
+async function deleteFruit() {
+    const id = document.getElementById("fruitId").value;
+    const message = document.getElementById("editMessage");
+
+    if (!id) {
+        message.textContent = "Enter Fruit ID.";
+        return;
+    }
+
+    if (!confirm("Are you sure you want to delete this fruit?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Delete failed");
+        }
+
+        message.textContent = "Fruit deleted successfully!";
+        getFruits();
+
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    }
+}
+
+async function searchFruit() {
+    const name = document.getElementById("searchName").value.trim();
+    const resultDiv = document.getElementById("searchResult");
+
+    if (!name) {
+        resultDiv.textContent = "Please enter a fruit name.";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/search?name=${encodeURIComponent(name)}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Search failed");
+        }
+
+        const fruits = Array.isArray(result)
+            ? result
+            : result.data;
+
+        resultDiv.innerHTML = "";
+
+        if (!Array.isArray(fruits) || fruits.length === 0) {
+            resultDiv.textContent = "No fruits found.";
+            return;
+        }
+
+        fruits.forEach(fruit => {
+            const div = document.createElement("div");
+            div.className = "fruit";
+
+            const details = document.createElement("p");
+            details.textContent =
+                `${fruit.id}. ${fruit.name} - ₹${fruit.price}`;
+
+            div.appendChild(details);
+            resultDiv.appendChild(div);
+        });
+
+    } catch (error) {
+        resultDiv.textContent = "Error: " + error.message;
+    }
+}
+
+getFruits();
+
+</script>
+
+</body>
+</html>

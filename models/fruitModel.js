@@ -1,0 +1,79 @@
+
+const db = require("../config/db");
+
+// Get all fruits
+exports.getAllFruits = async () => {
+    const [rows] = await db.execute(
+        "SELECT * FROM fruits"
+    );
+    return rows;
+};
+
+// Get fruit by ID
+exports.getFruitById = async (id) => {
+    const [rows] = await db.execute(
+        "SELECT * FROM fruits WHERE id = ?",
+        [id]
+    );
+    return rows;
+};
+
+// Add fruit
+exports.addFruit = async (name, price) => {
+    const [result] = await db.execute(
+        "INSERT INTO fruits (name, price) VALUES (?, ?)",
+        [name, price]
+    );
+    return result.insertId;
+};
+
+// Update fruit
+exports.updateFruit = async (id, name, price) => {
+    const [result] = await db.execute(
+        "UPDATE fruits SET name = ?, price = ? WHERE id = ?",
+        [name, price, id]
+    );
+    return result;
+};
+
+// Delete fruit
+exports.deleteFruit = async (id) => {
+    const [result] = await db.execute(
+        "DELETE FROM fruits WHERE id = ?",
+        [id]
+    );
+    return result;
+};
+
+// Search fruits by name
+exports.searchFruits = async (name) => {
+    const [rows] = await db.execute(
+        "SELECT * FROM fruits WHERE name LIKE ?",
+        [`%${name}%`]
+    );
+
+    return rows;
+};
+
+// Get fruits with pagination
+exports.getFruitsWithPagination = async (page, limit) => {
+    const offset = (page - 1) * limit;
+
+    const [rows] = await db.execute(
+        "SELECT * FROM fruits LIMIT ? OFFSET ?",
+        [limit, offset]
+    );
+
+    return rows;
+};
+
+// Sort fruits by price
+exports.sortFruits = async (order) => {
+    const sortOrder = order === "desc" ? "DESC" : "ASC";
+
+    const [rows] = await db.execute(
+        `SELECT * FROM fruits ORDER BY price ${sortOrder}`
+    );
+
+    return rows;
+};

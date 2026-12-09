@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Store - Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h2>Fruit Store</h2>
+                <small>ADMIN PANEL</small>
+            </div>
+        </div>
+
+        <div class="nav-heading">MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-button active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+            <button class="nav-button" data-page="analytics">
+                <span>▥</span> Analytics
+            </button>
+            <button class="nav-button" data-page="fruits">
+                <span>🍎</span> Fruit Management
+            </button>
+            <button class="nav-button" data-page="add">
+                <span>＋</span> Add Fruit
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Store Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome to your Fruit Store admin panel</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="online-status"><i></i> System Online</span>
+                <button class="refresh-button" id="refreshButton">↻ Refresh</button>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page-section active" id="dashboardPage">
+                <div class="welcome-card">
+                    <div>
+                        <h2>Welcome back, Admin!</h2>
+                        <p>Manage your fruit store from one place.</p>
+                    </div>
+                    <div class="welcome-icon">🍉</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green">🍎</div>
+                        <p>Total Fruits</p>
+                        <h2 id="totalFruits">0</h2>
+                        <small>Available records</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">₹</div>
+                        <p>Average Price</p>
+                        <h2 id="averagePrice">₹0.00</h2>
+                        <small>Per fruit</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">↑</div>
+                        <p>Highest Price</p>
+                        <h2 id="highestPrice">₹0.00</h2>
+                        <small>Maximum price</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">↓</div>
+                        <p>Lowest Price</p>
+                        <h2 id="lowestPrice">₹0.00</h2>
+                        <small>Minimum price</small>
+                    </div>
+                </div>
+
+                <div class="content-card dashboard-bottom">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>Latest changes made in your store</p>
+                        </div>
+                    </div>
+                    <div id="activityList" class="activity-list">
+                        <p class="empty-message">No recent activities yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS PAGE -->
+            <section class="page-section" id="analyticsPage">
+                <div class="section-heading page-heading">
+                    <div>
+                        <h2>Fruit Price Analytics</h2>
+                        <p>Compare fruit prices using live database data.</p>
+                    </div>
+                </div>
+
+                <div class="content-card analytics-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Fruit Price Overview</h3>
+                            <p>Price comparison in Indian Rupees</p>
+                        </div>
+                        <span class="live-label">LIVE DATA</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="fruitPriceChart"></canvas>
+                    </div>
+                    <p id="chartMessage" class="chart-message"></p>
+                </div>
+            </section>
+
+            <!-- FRUIT MANAGEMENT PAGE -->
+            <section class="page-section" id="fruitsPage">
+                <div class="section-heading page-heading">
+                    <div>
+                        <h2>Fruit Management</h2>
+                        <p>View, search, edit and delete fruits.</p>
+                    </div>
+                    <button class="primary-button" id="goToAddButton">＋ Add New Fruit</button>
+                </div>
+
+                <div class="content-card fruit-card">
+                    <div class="table-toolbar">
+                        <input type="search" id="adminSearch" placeholder="Search fruit name...">
+                        <span id="recordCount">0 Records</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>FRUIT NAME</th>
+                                    <th>PRICE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminFruitList">
+                                <tr><td colspan="5" class="empty-message">Loading fruits...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ADD FRUIT PAGE -->
+            <section class="page-section" id="addPage">
+                <div class="section-heading page-heading">
+                    <div>
+                        <h2>Add New Fruit</h2>
+                        <p>Add a new fruit to your store database.</p>
+                    </div>
+                </div>
+
+                <div class="content-card form-card">
+                    <div class="form-icon">🍊</div>
+                    <h2>Fruit Information</h2>
+                    <p class="form-description">Enter the fruit details below.</p>
+
+                    <form id="adminAddForm">
+                        <div class="form-group">
+                            <label for="adminFruitName">Fruit Name</label>
+                            <input type="text" id="adminFruitName"
+                                placeholder="Example: Apple" required maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminFruitPrice">Fruit Price (₹)</label>
+                            <input type="number" id="adminFruitPrice"
+                                placeholder="Example: 100" min="0.01" step="0.01" required>
+                        </div>
+
+                        <button type="submit" class="primary-button submit-button" id="addFruitButton">
+                            ＋ Add Fruit
+                        </button>
+
+                        <p id="adminMessage" class="message"></p>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
