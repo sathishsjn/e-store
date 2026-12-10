@@ -376,3 +376,694 @@ footer {
         font-size: 26px;
     }
 }
+
+
+/* NAVBAR ACTIONS */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-button,
+.profile-button {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5eee7;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 19px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.cart-button:hover,
+.profile-button:hover {
+    background: #e7f5e9;
+    border-color: #168447;
+}
+
+#cartCount {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #e85d36;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* FRUIT SEARCH */
+.fruit-search {
+    max-width: 600px;
+    margin: 35px auto;
+    display: flex;
+    gap: 10px;
+}
+
+#fruitSearch {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+    border: 1px solid #dce8df;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#fruitSearch:focus {
+    border-color: #168447;
+    box-shadow: 0 0 0 3px rgba(22, 132, 71, 0.1);
+}
+
+#searchBtn,
+#checkoutBtn {
+    padding: 14px 22px;
+    color: white;
+    background: #168447;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#searchBtn:hover,
+#checkoutBtn:not(:disabled):hover {
+    background: #116638;
+}
+
+#checkoutBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* FRUIT GRID */
+.fruit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+    text-align: left;
+}
+
+/* FRUIT CARDS */
+.fruit-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid #e9efe9;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(25, 70, 40, 0.04);
+    transition: 0.25s;
+}
+
+.fruit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(25, 70, 40, 0.10);
+}
+
+.fruit-card h3 {
+    margin-bottom: 10px;
+    color: #183b2a;
+    font-size: 19px;
+}
+
+.fruit-card p {
+    margin: 8px 0;
+    color: #718076;
+    font-size: 14px;
+}
+
+.fruit-price {
+    margin: 12px 0;
+    color: #168447;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.add-cart-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    color: white;
+    background: #168447;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-cart-btn:hover {
+    background: #116638;
+}
+
+
+
+/* =========================================================
+   SHOPPING CART DRAWER
+   ========================================================= */
+
+/* Hide elements that use the HTML hidden attribute */
+[hidden] {
+    display: none !important;
+}
+
+/* Background overlay */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(18, 35, 25, 0.48);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Right-side drawer */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: 38%;
+    max-width: 520px;
+    min-width: 340px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 28px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+}
+
+.cart-drawer.active {
+    transform: translateX(0);
+}
+
+/* Drawer heading */
+.cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.cart-header h2 {
+    margin-top: 8px;
+    color: #183b2a;
+    font-size: 25px;
+}
+
+.cart-subtitle {
+    margin: 5px 0 18px;
+    color: #718076;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Close button */
+.close-cart-btn {
+    display: grid;
+    flex: 0 0 40px;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #eef6ef;
+    color: #183b2a;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.close-cart-btn:hover {
+    background: #dceede;
+    transform: rotate(90deg);
+}
+
+/* Scrollable cart items area */
+#cartItems,
+.cart-items {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 8px 5px 18px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    text-align: left;
+    overscroll-behavior: contain;
+}
+
+#cartItems > p {
+    margin: auto;
+    padding: 25px 10px;
+    color: #718076;
+    text-align: center;
+}
+
+/* Individual cart item */
+.cart-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #e5eee7;
+    border-radius: 13px;
+    background: #f5faf6;
+}
+
+/* Fruit name and unit price */
+.cart-item > div:first-child {
+    min-width: 0;
+}
+
+.cart-item > div:first-child strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #183b2a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cart-item > div:first-child p {
+    margin: 0;
+    color: #718076;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Quantity controls */
+.cart-item > div:nth-child(2) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.cart-item > div:nth-child(2) button {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    border: 1px solid #d5e5d9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #176b3a;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cart-item > div:nth-child(2) button:hover {
+    border-color: #176b3a;
+    background: #e7f5e9;
+}
+
+.cart-item > div:nth-child(2) span {
+    min-width: 16px;
+    color: #183b2a;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Item subtotal */
+.cart-item > strong {
+    color: #176b3a;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Remove button */
+.cart-item > button {
+    padding: 7px 10px;
+    border: 1px solid #f5d8d3;
+    border-radius: 7px;
+    background: #fff0ed;
+    color: #d94b3d;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cart-item > button:hover {
+    border-color: #e9b8b0;
+    background: #ffe2dc;
+}
+
+/* Fixed total and checkout area */
+.cart-summary {
+    flex: 0 0 auto;
+    max-width: none;
+    margin: 0;
+    padding: 20px 0 0;
+    border-top: 1px solid #e5eee7;
+    border-radius: 0;
+    background: #ffffff;
+    text-align: left;
+}
+
+.cart-summary h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: #183b2a;
+    font-size: 20px;
+}
+
+#checkoutBtn {
+    width: 100%;
+    min-height: 49px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #168447;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#checkoutBtn:not(:disabled):hover {
+    background: #116638;
+    transform: translateY(-1px);
+}
+
+#checkoutBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Cart drawer responsive layout */
+@media (max-width: 900px) {
+    .cart-drawer {
+        width: 55%;
+        min-width: 340px;
+    }
+
+    .cart-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 10px;
+    }
+
+    .cart-item > strong {
+        grid-column: 1;
+    }
+
+    .cart-item > button {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 650px) {
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .cart-button,
+    .profile-button {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .fruit-search {
+        flex-direction: column;
+    }
+
+    #searchBtn {
+        width: 100%;
+    }
+
+    .fruit-grid {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 12px;
+    }
+
+    .cart-drawer {
+        width: 92%;
+        max-width: 440px;
+        min-width: 0;
+        padding: 22px 18px;
+    }
+
+    .cart-header h2 {
+        font-size: 22px;
+    }
+
+    .cart-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .cart-item > div:nth-child(2) {
+        gap: 6px;
+    }
+
+    .cart-item > strong {
+        grid-column: 1;
+    }
+
+    .cart-item > button {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .cart-summary h3 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+    .cart-drawer {
+        width: 100%;
+        padding: 18px 14px;
+    }
+
+    .cart-item {
+        padding: 12px;
+    }
+}
+
+
+
+/* HIDE CART SCROLLBAR */
+
+.cart-items {
+    scrollbar-width: none;      /* Firefox */
+    -ms-overflow-style: none;   /* Internet Explorer */
+}
+
+.cart-items::-webkit-scrollbar {
+    display: none;              /* Chrome, Edge */
+    width: 0;
+    height: 0;
+}
+
+
+/* CART FRUIT IMAGE */
+.cart-fruit-image {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f3f5f3;
+    border: 1px solid #e5e5e5;
+}
+
+/* CART ITEM ALIGNMENT */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* CART IMAGE RESPONSIVE */
+@media (max-width: 480px) {
+    .cart-fruit-image {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+    }
+
+    .cart-item {
+        gap: 8px;
+    }
+}
+
+/* FRUIT GRID LAYOUT */
+.fruit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+/* FRUIT CARD */
+.fruit-card {
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* FRUIT IMAGE CONTAINER */
+.fruit-card .fruit-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f3f5f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* FRUIT IMAGE */
+.fruit-card .fruit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .fruit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .fruit-card .fruit-image {
+        height: 140px;
+    }
+}
+
+/* CART QUANTITY CONTROLS */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-direction: row;
+    white-space: nowrap;
+}
+
+.quantity-controls button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #dce5df;
+    border-radius: 6px;
+    background: #f5faf6;
+    color: #168447;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-controls button:hover {
+    background: #168447;
+    color: white;
+}
+
+.quantity-controls span {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 600;
+}
+
+
+/* HOMEPAGE FRUIT GRID - FIX CARD STRETCHING */
+.fruit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
+    justify-content: start;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+}
+
+/* KEEP FRUIT CARDS SAME WIDTH */
+.fruit-grid .fruit-card {
+    width: 100%;
+    max-width: 260px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* KEEP FRUIT IMAGES SAME SIZE */
+.fruit-grid .fruit-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+.fruit-grid .fruit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* MOBILE GRID */
+@media (max-width: 600px) {
+    .fruit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .fruit-grid .fruit-card {
+        max-width: 100%;
+    }
+
+    .fruit-grid .fruit-image {
+        height: 130px;
+    }
+}

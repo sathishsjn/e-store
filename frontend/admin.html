@@ -60,13 +60,16 @@
 
           <div class="topbar-actions">
             <span class="online-status"><i></i> System Online</span>
+
             <button class="refresh-button" id="refreshButton">↻ Refresh</button>
+
+            <button class="logout-button" id="adminLogoutButton">
+              ↪ Logout
+            </button>
           </div>
         </header>
 
         <div class="page-container">
-
-
           <!-- DASHBOARD PAGE -->
           <section class="page-section active" id="dashboardPage">
             <div class="welcome-card">
@@ -158,26 +161,25 @@
             </div>
 
             <div class="content-card fruit-card">
-
               <div class="table-toolbar">
-    <div class="search-group">
-        <input
-            type="search"
-            id="adminSearch"
-            placeholder="Search fruit name..."
-        />
+                <div class="search-group">
+                  <input
+                    type="search"
+                    id="adminSearch"
+                    placeholder="Search fruit name..."
+                  />
 
-        <button
-            type="button"
-            id="clearSearchButton"
-            class="cancel-button"
-        >
-            Clear
-        </button>
-    </div>
+                  <button
+                    type="button"
+                    id="clearSearchButton"
+                    class="cancel-button"
+                  >
+                    Clear
+                  </button>
+                </div>
 
-    <span id="recordCount">0 Records</span>
-</div>
+                <span id="recordCount">0 Records</span>
+              </div>
 
               <div class="table-container">
                 <table>
@@ -240,6 +242,23 @@
                   />
                 </div>
 
+                <div class="form-group">
+    <label for="adminFruitImage">Fruit Image</label>
+    <input
+        type="file"
+        id="adminFruitImage"
+        accept="image/jpeg,image/png,image/webp"
+    >
+    <img
+        id="addImagePreview"
+        class="image-preview"
+        alt="Fruit image preview"
+        hidden
+    >
+    <small>JPG, PNG or WEBP (Maximum 5 MB)</small>
+</div>
+
+
                 <button
                   type="submit"
                   class="primary-button submit-button"
@@ -294,6 +313,23 @@
               required
             />
           </div>
+
+          <div class="form-group">
+    <label for="editFruitImage">Change Fruit Image</label>
+    <input
+        type="file"
+        id="editFruitImage"
+        accept="image/jpeg,image/png,image/webp"
+    >
+    <img
+        id="editImagePreview"
+        class="image-preview"
+        alt="Current fruit image"
+        hidden
+    >
+    <small>Choose a new image only if you want to replace the existing one.</small>
+</div>
+
 
           <p id="editFruitMessage" class="message"></p>
 

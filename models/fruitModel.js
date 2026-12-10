@@ -32,22 +32,25 @@ exports.getFruitByName = async (name, excludeId = null) => {
     return rows;
 };
 
-
-// Add fruit
-exports.addFruit = async (name, price) => {
+// Add fruit with image
+exports.addFruit = async (name, price, image = null) => {
     const [result] = await db.execute(
-        "INSERT INTO fruits (name, price) VALUES (?, ?)",
-        [name, price]
+        "INSERT INTO fruits (name, price, image) VALUES (?, ?, ?)",
+        [name, price, image]
     );
+
     return result.insertId;
 };
 
-// Update fruit
-exports.updateFruit = async (id, name, price) => {
+// Update fruit and image
+exports.updateFruit = async (id, name, price, image = null) => {
     const [result] = await db.execute(
-        "UPDATE fruits SET name = ?, price = ? WHERE id = ?",
-        [name, price, id]
+        `UPDATE fruits
+         SET name = ?, price = ?, image = COALESCE(?, image)
+         WHERE id = ?`,
+        [name, price, image, id]
     );
+
     return result;
 };
 
@@ -57,6 +60,7 @@ exports.deleteFruit = async (id) => {
         "DELETE FROM fruits WHERE id = ?",
         [id]
     );
+
     return result;
 };
 

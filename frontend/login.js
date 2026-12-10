@@ -71,31 +71,31 @@ loginForm.addEventListener("submit", async function (event) {
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-            showMessage(
-                result.message || "Login failed.",
-                "red"
-            );
+            showMessage(result.message || "Login failed.", "red");
+            submitButton.disabled = false;
+            submitButton.textContent = "Login";
             return;
         }
 
         showMessage("Login successful! Redirecting...", "#218c45");
 
         // ROLE-BASED REDIRECT
-        setTimeout(() => {
-            if (result.user.role === "admin") {
-                window.location.href = "admin.html";
-            } else {
-                window.location.href = "customer.html";
-            }
-        }, 1000);
+        if (result.user.role === "admin") {
+            window.location.replace("admin.html");
+        } else if (result.user.role === "customer") {
+            window.location.replace("customer.html");
+        } else {
+            throw new Error("Invalid user role.");
+        }
 
     } catch (error) {
         console.error("Login Error:", error);
+
         showMessage(
-            "Unable to connect to server. Please try again.",
+            error.message || "Unable to connect to server. Please try again.",
             "red"
         );
-    } finally {
+
         submitButton.disabled = false;
         submitButton.textContent = "Login";
     }

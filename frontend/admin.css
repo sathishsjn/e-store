@@ -977,3 +977,150 @@ td {
         flex: 1;
     }
 }
+
+/* ADMIN LOGOUT BUTTON */
+.logout-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #d93636;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #d93636;
+    color: #ffffff;
+}
+
+.logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* FRUIT IMAGE UPLOAD PREVIEW */
+.image-preview {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin-top: 12px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #f5f5f5;
+}
+
+.image-preview[hidden] {
+    display: none !important;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+
+/* =================================
+   COMPACT ADD FRUIT FORM
+================================= */
+
+/* Reduce Add Fruit page spacing */
+#addPage {
+    overflow: hidden;
+}
+
+#addPage .page-heading {
+    margin-bottom: 10px;
+}
+
+/* Compact form card */
+#addPage .form-card {
+    max-width: 560px;
+    padding: 15px 24px;
+    margin: 0 auto;
+}
+
+/* Smaller form icon */
+#addPage .form-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+/* Heading */
+#addPage .form-card h2 {
+    font-size: 16px;
+}
+
+/* Description */
+#addPage .form-description {
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-size: 10px;
+}
+
+/* Form groups */
+#addPage .form-group {
+    margin-bottom: 9px;
+}
+
+#addPage .form-group label {
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+/* Input fields */
+#addPage .form-group input:not([type="file"]) {
+    height: 36px;
+    font-size: 11px;
+}
+
+/* Image upload */
+#addPage input[type="file"] {
+    height: 38px;
+    padding: 7px;
+    font-size: 10px;
+}
+
+/* Image preview */
+#addPage .image-preview {
+    width: 65px;
+    height: 65px;
+    margin-top: 6px;
+    border-radius: 8px;
+}
+
+/* Submit button */
+#addPage .submit-button {
+    height: 37px;
+    margin-top: 2px;
+    font-size: 11px;
+}
+
+/* Message */
+#addPage .message {
+    min-height: 14px;
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+/* Smaller screen adjustment */
+@media (max-height: 700px) {
+    #addPage .form-card {
+        padding: 10px 20px;
+    }
+
+    #addPage .image-preview {
+        width: 50px;
+        height: 50px;
+    }
+}

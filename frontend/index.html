@@ -5,15 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fruit Store | Freshness Delivered</title>
+
     <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
     <!-- NAVBAR -->
     <header class="navbar">
+
         <a href="index.html" class="logo">
             <span class="logo-icon">F</span>
             <span>Fruit<span class="logo-highlight">Store</span></span>
@@ -26,15 +31,42 @@
             <a href="#contact">Contact</a>
         </nav>
 
-        <div class="nav-actions">
-            <a href="login.html" class="login-button">Login</a>
-        </div>
+       <div class="nav-actions">
+
+    <!-- PROFILE ICON -->
+    <a
+        href="customer.html"
+        class="profile-button"
+        id="profileButton"
+        title="My Profile"
+        hidden
+    >
+        👤
+    </a>
+
+    <!-- CART ICON -->
+    <a href="#cart" class="cart-button" title="Shopping Cart">
+        🛒
+        <span id="cartCount">0</span>
+    </a>
+
+    <!-- LOGIN BUTTON -->
+    <a href="login.html" class="login-button" id="loginButton">
+        Login
+    </a>
+
+</div>
+
     </header>
 
-    <!-- HERO SECTION -->
+
     <main>
+
+        <!-- HERO SECTION -->
         <section class="hero">
+
             <div class="hero-content">
+
                 <span class="hero-tag">100% FRESH & NATURAL</span>
 
                 <h1>
@@ -57,62 +89,156 @@
                         <strong>100%</strong>
                         <small>Fresh Quality</small>
                     </div>
+
                     <div>
                         <strong>24/7</strong>
                         <small>Online Service</small>
                     </div>
+
                     <div>
                         <strong>Easy</strong>
                         <small>Shopping</small>
                     </div>
                 </div>
+
             </div>
 
             <div class="hero-image">
+
                 <div class="image-background"></div>
+
                 <img
                     src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=900"
                     alt="Fresh colorful fruits"
                 >
+
                 <div class="fresh-card">
                     <span>🍊</span>
+
                     <div>
                         <strong>Fresh Everyday</strong>
                         <small>Nature's goodness</small>
                     </div>
                 </div>
+
             </div>
+
         </section>
+
+
+        <!-- FRUITS SECTION -->
+        <section class="info-section fruits-section" id="fruits">
+
+            <span class="section-tag">OUR COLLECTION</span>
+
+            <h2>Explore Our Fresh Fruits</h2>
+
+            <p>
+                Discover fresh fruits for your everyday healthy lifestyle.
+            </p>
+
+            <!-- FRUIT SEARCH -->
+            <div class="fruit-search">
+
+                <input
+                    type="text"
+                    id="fruitSearch"
+                    placeholder="Search your favourite fruits..."
+                >
+
+                <button type="button" id="searchBtn">
+                    Search
+                </button>
+
+            </div>
+
+            <!-- FRUIT DISPLAY -->
+            <div id="fruitList" class="fruit-grid">
+
+                <p>Loading fresh fruits...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOPPING CART -->
+        
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- CART DRAWER -->
+<aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+        <div>
+            <span class="section-tag">YOUR SHOPPING</span>
+            <h2>Shopping Cart</h2>
+        </div>
+
+        <button type="button" id="closeCartBtn" class="close-cart-btn">
+            &times;
+        </button>
+    </div>
+
+    <p class="cart-subtitle">Your selected fruits will appear here.</p>
+
+    <div id="cartItems" class="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-summary">
+        <h3>
+            Total:
+            ₹<span id="cartTotal">0.00</span>
+        </h3>
+
+        <button type="button" id="checkoutBtn" disabled>
+            Proceed to Checkout
+        </button>
+    </div>
+
+</aside>
+
 
         <!-- ABOUT -->
         <section class="info-section" id="about">
+
             <span class="section-tag">ABOUT US</span>
+
             <h2>Freshness You Can Trust</h2>
+
             <p>
                 We bring fresh and quality fruits closer to you.
                 Our goal is to make healthy shopping simple and convenient.
             </p>
+
         </section>
 
-        <!-- FRUITS -->
-        <section class="info-section fruits-section" id="fruits">
-            <span class="section-tag">OUR COLLECTION</span>
-            <h2>Explore Our Fruits</h2>
-            <p>Discover fresh fruits for your everyday healthy lifestyle.</p>
-        </section>
 
         <!-- CONTACT -->
         <section class="info-section" id="contact">
+
             <span class="section-tag">CONTACT</span>
+
             <h2>We Are Here To Help</h2>
-            <p>Contact our Fruit Store team for assistance.</p>
+
+            <p>
+                Contact our Fruit Store team for assistance.
+            </p>
+
         </section>
+
     </main>
 
+
+    <!-- FOOTER -->
     <footer>
         <p>© 2026 Fruit Store. All rights reserved.</p>
     </footer>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>

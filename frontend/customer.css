@@ -66,3 +66,74 @@ body {
 .dashboard-card h2 {
     margin-bottom: 15px;
 }
+
+
+/* SECTION HEADER */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header p {
+    color: #777;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* FRUIT SEARCH */
+.fruit-search {
+    margin-bottom: 25px;
+}
+
+#fruitSearch {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+#fruitSearch:focus {
+    border-color: #218c45;
+    box-shadow: 0 0 0 3px rgba(33, 140, 69, 0.1);
+}
+
+/* FRUIT GRID */
+.fruit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* FRUIT CARD */
+.fruit-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.fruit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.fruit-card h3 {
+    color: #218c45;
+    margin-bottom: 10px;
+}
+
+.fruit-card p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.fruit-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #26352b;
+}

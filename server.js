@@ -10,7 +10,15 @@ require("dotenv").config();
 
 const app = express();
 
-app.use(helmet());
+// SERVE UPLOADED FRUIT IMAGES
+app.use("/uploads", express.static("uploads"));
+
+app.use(helmet({
+    crossOriginResourcePolicy: {
+        policy: "cross-origin"
+    }
+}));
+
 app.use(express.json({ limit: "10kb" }));
 
 // CORS Configuration

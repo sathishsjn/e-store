@@ -3,6 +3,8 @@ const express = require("express");
 const router = express.Router();
 
 const fruitController = require("../controllers/fruitController");
+const upload = require("../middlewares/uploadMiddleware");
+
 
 const {
     validateFruit,
@@ -10,7 +12,9 @@ const {
     checkValidation
 } = require("../validators/fruitValidator");
 
-
+const {
+    requireAdmin
+} = require("../middlewares/authMiddleware");
 
 router.get("/search", fruitController.searchFruits);
 
@@ -31,26 +35,32 @@ router.get(
     fruitController.getFruitById
 );
 
-// POST new fruit
+// POST new fruit - ADMIN ONLY
 router.post(
     "/",
+    requireAdmin,
+    upload.single("image"),
     validateFruit,
     checkValidation,
     fruitController.addFruit
 );
 
-// PUT update fruit
+// PUT update fruit - ADMIN ONLY
+// PUT update fruit - ADMIN ONLY
 router.put(
     "/:id",
+    requireAdmin,
+    upload.single("image"),
     validateFruitId,
     validateFruit,
     checkValidation,
     fruitController.updateFruit
 );
 
-// DELETE fruit
+// DELETE fruit - ADMIN ONLY
 router.delete(
     "/:id",
+    requireAdmin,
     validateFruitId,
     checkValidation,
     fruitController.deleteFruit
